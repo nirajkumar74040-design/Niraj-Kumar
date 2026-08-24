@@ -1,0 +1,24 @@
+name: Daily AI Content
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Start daily automation
+        run: |
+          echo "================================"
+          echo "AI Daily Content System Started"
+          echo "================================"
+          echo "Date:"
+          date
+          echo "Automation is working!"
